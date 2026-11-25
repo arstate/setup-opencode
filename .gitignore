@@ -1,0 +1,7 @@
+service.json
+cli.json
+opencode.json
+.env
+*.bak*
+node_modules/
+__pycache__/

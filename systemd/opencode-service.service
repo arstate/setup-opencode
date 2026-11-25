@@ -1,0 +1,12 @@
+[Unit]
+Description=OpenCode Background Service
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/home/arya/.npm-global/bin/opencode service start
+ExecStop=/home/arya/.npm-global/bin/opencode service stop
+
+[Install]
+WantedBy=default.target
