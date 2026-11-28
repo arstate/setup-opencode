@@ -16,18 +16,42 @@
           "x-9remote-session": "{env:NINE_REMOTE_SESSION_ID}"
         }
       },
+      "mindmap-engine": {
+        "type": "local",
+        "command": [
+          "/usr/bin/python3",
+          "~/.agents/tools/mindmap-engine/mindmap_mcp.py"
+        ],
+        "disabled": false
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "~/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "~",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      },
+      "figma-bridge": {
+        "type": "local",
+        "command": [
+          "~/.bun/bin/bun",
+          "~/figma-bridge/server/index.ts"
+        ],
+        "disabled": false,
+        "environment": {
+          "FIGMA_BRIDGE_SLIM": "1",
+          "FIGMA_BRIDGE_COMPACT": "1"
+        }
+      },
       "context-mode": {
         "type": "local",
         "command": [
           "context-mode"
-        ],
-        "disabled": false
-      },
-      "mindmap-engine": {
-        "type": "local",
-        "command": [
-          "python3",
-          "~/.agents/tools/mindmap-engine/mindmap_mcp.py"
         ],
         "disabled": false
       }
@@ -44,7 +68,7 @@
         "ag/gemini-4-hydrogen": {
           "name": "ag/gemini-4-hydrogen",
           "limit": {
-            "context": 1048576,
+            "context": 256000,
             "output": 65536
           },
           "capabilities": {
